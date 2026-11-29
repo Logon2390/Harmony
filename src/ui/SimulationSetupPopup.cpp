@@ -56,7 +56,9 @@ bool SimulationSetupPopup::init(int colorID, bool specialColors) {
     this, menu_selector(SimulationSetupPopup::onInfo));
   infoBtn->setScale(0.7f);
   infoBtn->m_baseScale = 0.7f;
-  this->m_closeBtn->getParent()->addChildAtPosition(infoBtn, Anchor::TopRight, ccp(-20.f, -20.f));
+  
+  auto optsMenu = this->m_mainLayer->getChildByID("button-menu");
+  optsMenu->addChildAtPosition(infoBtn, Anchor::TopRight, ccp(-20.f, -20.f));
 
   m_colorsMenu = CCMenu::create();
   m_colorsMenu->setZOrder(2);
@@ -135,7 +137,7 @@ bool SimulationSetupPopup::init(int colorID, bool specialColors) {
   m_setups->m_contentLayer->setLayout(ScrollLayer::createDefaultListLayout());
 
   Scrollbar *scrollbar = Scrollbar::create(m_setups);
-  setupBG->addChildAtPosition(m_setups, Anchor::BottomLeft, ccp(10.f, 0.f));
+  setupBG->addChildAtPosition(m_setups, Anchor::Center, ccp(0.f, -5.f));
   setupBG->addChildAtPosition(scrollbar, Anchor::Right, ccp(-5.f, 0.f));
 
   initColorsSetup();

@@ -36,7 +36,7 @@ bool SavedPopup::init() {
   m_searchInput = TextInput::create(260.f, "Search by name");
   m_searchInput->setCommonFilter(CommonFilter::Alphanumeric);
   m_searchInput->setMaxCharCount(25);
-  m_searchInput->setTextAlign(TextInputAlign::Left);
+  m_searchInput->setAlignment(geode::Label::Alignment::Left);
   m_searchInput->setAnchorPoint({0.f, 0.5f});
   m_searchInput->setScale(0.8f);
 
@@ -80,7 +80,7 @@ bool SavedPopup::init() {
   m_mainLayer->addChildAtPosition(m_menu, Anchor::Center, ccp(0.f, -20.f));
   m_mainLayer->addChildAtPosition(m_pageLabel, Anchor::TopRight, ccp(-5.f, -10.f));
 
-  auto optsMenu = this->m_closeBtn->getParent();
+  auto optsMenu = this->m_mainLayer->getChildByID("button-menu");
   optsMenu->addChildAtPosition(m_searchBtn, Anchor::TopRight, ccp(-115.f, -30.f));
   optsMenu->addChildAtPosition(m_clearBtn, Anchor::TopRight, ccp(-80.f, -30.f));
   optsMenu->addChildAtPosition(m_favOnlyBtn, Anchor::TopRight, ccp(-50.f, -30.f));
