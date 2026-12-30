@@ -1,4 +1,5 @@
 #include "HueMintService.hpp"
+#include "../events/SimulationEvents.hpp"
 #include "../managers/SettingsManager.hpp"
 
 SettingsManager &manager = SettingsManager::get();
@@ -79,5 +80,6 @@ PaletteResult HueMintService::mapPaletteResult(ResponseBody response) {
     }
 
     m_currentPaletteResult = result;
+    PaletteChangedEvent().send();
     return result;
 }

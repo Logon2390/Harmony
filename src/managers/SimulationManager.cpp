@@ -1,4 +1,5 @@
 #include "SimulationManager.hpp"
+#include "../events/SimulationEvents.hpp"
 #include "../network/HueMintService.hpp"
 #include "../utils/ColorUtils.hpp"
 
@@ -25,6 +26,7 @@ void SimulationManager::setup(int colorID, int colorIndex)
 
     // link color channel ID with color index in the palette
     m_colorSettings[colorID] = colorIndex;    
+    SimulationColorSettingsChangedEvent().send();
 }
 
 bool SimulationManager::replace() 
@@ -53,21 +55,25 @@ bool SimulationManager::replace()
 void SimulationManager::remove(int colorID) 
 {
     m_colorSettings.erase(colorID);
+    SimulationColorSettingsChangedEvent().send();
 }
 
 void SimulationManager::clearSettings() 
 {
     m_colorSettings.clear();
+    SimulationColorSettingsChangedEvent().send();
 }
 
 void SimulationManager::skip(int colorID) 
 {
     m_skipColorIDs.insert(colorID);
+    SimulationColorSettingsChangedEvent().send();
 }
     
 void SimulationManager::unskip(int colorID) 
 {
     m_skipColorIDs.erase(colorID);
+    SimulationColorSettingsChangedEvent().send();
 }
 
 bool SimulationManager::isColorSkipped(int colorID) 
@@ -182,4 +188,5 @@ void SimulationManager::reset()
     m_skipColorIDs.clear();
     m_hsvActive = false;
     m_hsvValue = ColorUtils::HSV_IDENTITY;
+    SimulationColorSettingsChangedEvent().send();
 }

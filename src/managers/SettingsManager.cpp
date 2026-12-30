@@ -1,4 +1,5 @@
 #include "SettingsManager.hpp"
+#include "../events/SimulationEvents.hpp"
 #include "../network/HueMintService.hpp"
 #include "../utils/ColorUtils.hpp"
 
@@ -23,6 +24,7 @@ SavedPalette SettingsManager::getNextPalette()
     
     auto& pool = service.getPalettePool();
     pool.currentItem = (pool.currentItem + 1) % size;
+    PaletteChangedEvent().send();
     return pool.palettes.at(pool.currentItem);
 }
 
@@ -33,6 +35,7 @@ SavedPalette SettingsManager::getPrevPalette()
 
     auto& pool = service.getPalettePool();
     pool.currentItem = (pool.currentItem - 1 + size) % size;
+    PaletteChangedEvent().send();
     return pool.palettes.at(pool.currentItem);
 }
 
@@ -83,6 +86,7 @@ void SettingsManager::setMaxColors(int numColors)
                   saved.colors.begin() + std::min(palette.size(), saved.colors.size()),
                   palette.begin());
     }
+    PaletteChangedEvent().send();
 }
 
 void SettingsManager::setNumResults(int numResults) 
@@ -110,6 +114,7 @@ void SettingsManager::setPaletteName(const std::string &name)
 {
     auto& palette = getCurrentPalette();
     palette.name = name;
+    PaletteChangedEvent().send();
 }
 
 void SettingsManager::applyHsv(ccHSVValue hsv, int index)
@@ -119,6 +124,7 @@ void SettingsManager::applyHsv(ccHSVValue hsv, int index)
         if (index >= 0 && (int)i != index) continue;
         palette.colors[i] = ColorUtils::applyHsvHex(palette.colors[i], hsv);
     }
+    PaletteChangedEvent().send();
 }
 
 void SettingsManager::toggleColorLock(int index, std::string colorHex) 
@@ -148,17 +154,20 @@ void SettingsManager::swapColors(int indexFrom, int indexTo)
     if (indexFrom == indexTo) return;
 
     std::swap(getCurrentPalette().colors.at(indexFrom), getCurrentPalette().colors.at(indexTo));
+    PaletteChangedEvent().send();
 }
 
 void SettingsManager::shufflePalette() 
 {
     auto& palette = getCurrentPalette();
     utils::random::shuffle<std::vector<std::string>::iterator>(palette.colors.begin(), palette.colors.end());
+    PaletteChangedEvent().send();
 }
 
 void SettingsManager::resetPalettePool() 
 {
     service.getPalettePool() = PaletteResult{};
+    PaletteChangedEvent().send();
 }
 
 void SettingsManager::resetLocks() 
@@ -170,6 +179,7 @@ void SettingsManager::addPalette(const SavedPalette &palette)
 {
     service.getPalettePool().palettes.push_back(palette);
     setLoaded(palette.id);
+    PaletteChangedEvent().send();
 }
 
 void SettingsManager::removePalette(const std::string &id)
@@ -187,6 +197,7 @@ void SettingsManager::removePalette(const std::string &id)
     if (service.getPalettePool().currentItem >= palettes.size() && !palettes.empty()) {
         service.getPalettePool().currentItem = palettes.size() - 1;
     }
+    PaletteChangedEvent().send();
 }
 
 void SettingsManager::setLoaded(const std::string &id)
