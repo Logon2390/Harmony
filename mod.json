@@ -1,16 +1,16 @@
 {
-	"geode": "6.0.0",
+	"geode": "6.2.0",
 	"gd": {
 		"win": "2.2091",
 		"android": "2.2091"
 	},
 	"id": "logon.harmony",
 	"name": "Harmony",
-	"version": "v1.1.1",
+	"version": "v1.2.0",
 	"developer": "Logon",
 	"description": "Color palette generator for Geometry Dash.",
 	"dependencies": {
-		"geode.node-ids": ">=v1.24.0-beta.1"
+		"geode.node-ids": ">=v1.25.1"
 	},
 	"resources": {
 		"spritesheets": {
