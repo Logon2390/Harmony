@@ -1,4 +1,5 @@
 #pragma once
+#include "../events/SimulationEvents.hpp"
 #include "../managers/SettingsManager.hpp"
 #include "../managers/DataManager.hpp"
 #include "../managers/SimulationManager.hpp"
@@ -10,7 +11,6 @@ using namespace geode::prelude;
 
 class MainPopup : public Popup, public HsvWidgetHost {
 public:
-    std::function<void()> onPalettePoolChanged = []() {};
     static MainPopup* create();
 
 protected:
@@ -19,6 +19,9 @@ protected:
     SettingsManager& manager = SettingsManager::get();
     SimulationManager& simulation = SimulationManager::get();
     HueMintService& service = HueMintService::get();
+    geode::ListenerHandle m_toggleHandle;
+    geode::ListenerHandle m_colorSettingsHandle;
+    geode::ListenerHandle m_paletteHandle;
     Ref<CCArray> m_colorButtons;
     TextInput* m_nameInput;
     LoadingSpinner* m_spinner = nullptr;

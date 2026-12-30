@@ -293,6 +293,19 @@ bool MainPopup::init() {
   m_colorsMenu->updateLayout();
   m_navMenu->updateLayout();
   m_testMenu->updateLayout();
+
+  m_toggleHandle = SimulationToggledEvent().listen([this]() {
+    updateTestButton();
+    updateSimulationLabels();
+  });
+  m_colorSettingsHandle = SimulationColorSettingsChangedEvent().listen([this]() {
+    updateSimulationLabels();
+  });
+  m_paletteHandle = PaletteChangedEvent().listen([this]() {
+    m_isLoaded = service.getPoolSize() > 0;
+    updateColorSprites(manager.getCurrentPalette().colors);
+    updateUI();
+  });
   return true;
 }
 
@@ -316,15 +329,14 @@ void MainPopup::onReset(CCObject *) {
 
 void MainPopup::onSave(CCObject *) {
   SavedPopup *popup = SavedPopup::create();
-  popup->show();
   popup->onLoadPalette = [this]() {
     this->m_isLoaded = service.getPoolSize() > 0;
     this->updateUI();
-    if (simulation.isActive()) this->onPalettePoolChanged();
     if (this->service.getPalettePool().currentItem == this->service.getPoolSize() - 1 || this->service.getPoolSize() == 0) {
       updateColorSprites(manager.getCurrentPalette().colors);
     }
   };
+  popup->show();
 }
 
 void MainPopup::onHide(CCObject *) { 
@@ -376,7 +388,6 @@ void MainPopup::onGeneratePalette(CCObject *) {
         self->manager.clearLoaded();
         self->updateColorSprites(result.colors);
         self->updateUI();
-        self->onPalettePoolChanged();
         return;
       }
 
@@ -549,7 +560,6 @@ void MainPopup::onNextPalette(CCObject *sender) {
 
   if (simulation.isActive()) {
     simulation.replace();
-    onPalettePoolChanged();
   }
 }
 
@@ -559,7 +569,6 @@ void MainPopup::onPrevPalette(CCObject *sender) {
 
   if (simulation.isActive()) {
     simulation.replace();
-    onPalettePoolChanged();
   }
 }
 
@@ -622,9 +631,6 @@ void MainPopup::onSimulationToggle(CCObject *) {
 
 void MainPopup::onSimulationSettings(CCObject *) { 
   auto popup = SimulationPopup::create();
-  popup->onSettingsChanged = [this]() {
-    this->updateUI();
-  };
   popup->show(); 
 }
 

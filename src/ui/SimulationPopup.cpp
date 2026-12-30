@@ -174,7 +174,6 @@ void SimulationPopup::onResetAll(CCObject *) {
       if (btn2) {
         if (simulation.isActive()) {
           simulation.toggleSimulation();
-          onSettingsChanged();
         }
         simulation.reset();
         Notification::create("All color channel setups removed",NotificationIcon::Info)->show();
