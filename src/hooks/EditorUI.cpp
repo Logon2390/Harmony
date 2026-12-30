@@ -53,12 +53,6 @@ class $modify(MyEditorUI, EditorUI) {
           bool isLiveColorsEnabled = (this->getChildByID("alphalaneous.tinker/live-colors-menu") != nullptr);
           m_fields->simulationOverlay = SimulationOverlay::create(isLiveColorsEnabled, this->m_toolbarHeight);
           this->addChild(m_fields->simulationOverlay);
-
-          m_fields->manager.onSimulationToggled = [this]() {
-            if (m_fields->simulationOverlay) {
-              m_fields->simulationOverlay->onToggleVisibility();
-            }
-          };
         }));
 
         return true;
@@ -66,10 +60,6 @@ class $modify(MyEditorUI, EditorUI) {
 
     void onMainPopup(CCObject*) {
         MainPopup* popup = MainPopup::create();
-        popup->onPalettePoolChanged = [this]() {
-            m_fields->simulationOverlay->refresh();
-        };
-
         popup->show();
     }
 

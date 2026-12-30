@@ -43,7 +43,6 @@ class SimulationManager {
         const std::unordered_map<int, int>& getColorSettings() const { return m_colorSettings; }
         std::unordered_map<int, ccColor3B> getColorsByIndex(int index);
         std::vector<std::string> getSpecialColors();
-        std::function<void()> onSimulationToggled = []() {};
 
     private:
         std::unordered_map<int, Ref<ColorAction>> m_colorActions; //store original color actions to restore them later

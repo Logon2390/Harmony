@@ -112,6 +112,16 @@ bool SimulationOverlay::init(bool isLiveColorsEnabled, float positionY) {
     m_selectSprites->addObject(selectSpr);
   }
 
+  m_toggleHandle = SimulationToggledEvent().listen([this]() {
+    this->onToggleVisibility();
+  });
+  m_colorSettingsHandle = SimulationColorSettingsChangedEvent().listen([this]() {
+    this->refresh();
+  });
+  m_paletteHandle = PaletteChangedEvent().listen([this]() {
+    this->refresh();
+  });
+
   updateUI();
   m_menu->updateLayout();
   m_colors->updateLayout();

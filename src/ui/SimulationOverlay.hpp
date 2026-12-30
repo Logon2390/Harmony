@@ -1,4 +1,5 @@
 #pragma once
+#include "../events/SimulationEvents.hpp"
 #include "../managers/SimulationManager.hpp"
 #include "../managers/SettingsManager.hpp"
 #include "../network/HueMintService.hpp"
@@ -20,6 +21,9 @@ protected:
     SettingsManager& settings = SettingsManager::get();
     HueMintService& service = HueMintService::get();
     ColorUtils& utils = ColorUtils::get();
+    geode::ListenerHandle m_toggleHandle;
+    geode::ListenerHandle m_colorSettingsHandle;
+    geode::ListenerHandle m_paletteHandle;
     CCLabelBMFont* m_label;
     CCMenu* m_menu;
     CCNode* m_colors;

@@ -178,7 +178,7 @@ std::unordered_map<int, ccColor3B> SimulationManager::getColorsByIndex(int index
 bool SimulationManager::toggleSimulationFlag()
 {
     m_isActive = !m_isActive;
-    onSimulationToggled();
+    SimulationToggledEvent().send();
     return m_isActive;
 }
 
