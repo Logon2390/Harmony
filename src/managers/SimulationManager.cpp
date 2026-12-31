@@ -70,6 +70,7 @@ void SimulationManager::restoreColor(int colorID)
 void SimulationManager::remove(int colorID) 
 {
     m_colorSettings.erase(colorID);
+    m_skipColorIDs.erase(colorID);
     restoreColor(colorID);
     SimulationColorSettingsChangedEvent().send();
 }
@@ -78,6 +79,7 @@ void SimulationManager::clearSettings()
 {
     auto linked = m_colorSettings;
     m_colorSettings.clear();
+    m_skipColorIDs.clear();
     for (const auto& [colorID, colorIndex] : linked) {
         restoreColor(colorID);
     }
@@ -206,10 +208,10 @@ void SimulationManager::reset()
 {
     auto linked = m_colorSettings;
     m_colorSettings.clear();
+    m_skipColorIDs.clear();
     for (const auto& [colorID, colorIndex] : linked) {
         restoreColor(colorID);
     }
-    m_skipColorIDs.clear();
     m_hsvActive = false;
     m_hsvValue = ColorUtils::HSV_IDENTITY;
     SimulationColorSettingsChangedEvent().send();

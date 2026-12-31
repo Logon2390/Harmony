@@ -162,7 +162,7 @@ void SimulationSetupPopup::onInfo(CCObject *) {
 void SimulationSetupPopup::onResetAll(CCObject *) {
   geode::createQuickPopup(
     "Reset all colors settings",
-    "Are you sure you want to reset all colors settings?",
+    "Are you sure you want to reset all colors settings? Skipped channels will be restored to their original color too.",
     "Cancel", "Reset", [this](auto, bool btn2) {
       if (btn2) {
         simulation.clearSettings();
@@ -175,7 +175,7 @@ void SimulationSetupPopup::onResetAll(CCObject *) {
 void SimulationSetupPopup::onReset(CCObject *) {
   geode::createQuickPopup(
       "Reset color channel setup",
-      fmt::format("Are you sure you want to reset the setup for color channel {}?", formatColorName(selectedColorID)).c_str(),
+      fmt::format("Are you sure you want to reset the setup for color channel {}? This channel will be restored to its original color, even if it was skipped.", formatColorName(selectedColorID)).c_str(),
       "Cancel",
       "Reset", [this](auto, bool btn2) {
         if (btn2) {
@@ -192,7 +192,7 @@ void SimulationSetupPopup::onResetColor(CCObject * sender) {
   int colorID = sender->getTag();
   geode::createQuickPopup(
       "Reset color channel setup",
-      fmt::format("Are you sure you want to reset the setup for color channel {}?", formatColorName(colorID)).c_str(),
+      fmt::format("Are you sure you want to reset the setup for color channel {}? This channel will be restored to its original color, even if it was skipped.", formatColorName(colorID)).c_str(),
       "Cancel",
       "Reset", [this, colorID](auto, bool btn2) {
         if (btn2) {
