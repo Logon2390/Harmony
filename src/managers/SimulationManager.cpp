@@ -52,15 +52,35 @@ bool SimulationManager::replace()
     return true;
 }
 
+void SimulationManager::restoreColor(int colorID)
+{
+    if (!m_isActive || !m_effectManager) return;
+    if (isColorSkipped(colorID)) return;
+
+    auto original = m_colorActions.find(colorID);
+    if (original == m_colorActions.end() || !original->second) return;
+
+    auto colorAction = m_effectManager->getColorAction(colorID);
+    if (!colorAction) return;
+
+    // replace() only overwrites m_fromColor, so reverting that field undoes the simulation
+    colorAction->m_fromColor = original->second->m_fromColor;
+}
+
 void SimulationManager::remove(int colorID) 
 {
     m_colorSettings.erase(colorID);
+    restoreColor(colorID);
     SimulationColorSettingsChangedEvent().send();
 }
 
 void SimulationManager::clearSettings() 
 {
+    auto linked = m_colorSettings;
     m_colorSettings.clear();
+    for (const auto& [colorID, colorIndex] : linked) {
+        restoreColor(colorID);
+    }
     SimulationColorSettingsChangedEvent().send();
 }
 
@@ -184,7 +204,11 @@ bool SimulationManager::toggleSimulationFlag()
 
 void SimulationManager::reset() 
 {
+    auto linked = m_colorSettings;
     m_colorSettings.clear();
+    for (const auto& [colorID, colorIndex] : linked) {
+        restoreColor(colorID);
+    }
     m_skipColorIDs.clear();
     m_hsvActive = false;
     m_hsvValue = ColorUtils::HSV_IDENTITY;

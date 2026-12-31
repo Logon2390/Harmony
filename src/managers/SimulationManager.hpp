@@ -54,5 +54,6 @@ class SimulationManager {
         bool m_hsvActive = false;
         ccHSVValue m_hsvValue = ColorUtils::HSV_IDENTITY;
         bool toggleSimulationFlag();
+        void restoreColor(int colorID);
         SimulationManager() = default;
 };
