@@ -24,6 +24,10 @@ namespace SpriteBuilder {
     constexpr const char *stopEditorBtnSprName = "GJ_stopEditorBtn_001.png";
     constexpr const char *playEditorBtnSprName = "GJ_playEditorBtn_001.png";
     constexpr const char *folderBtnSprName = "gj_folderBtn_001.png";
+    constexpr const char *saveIconSprName = "GJ_sSaveIcon_001.png";
+    constexpr const char *magicIconSprName = "GJ_sMagicIcon_001.png";
+    constexpr const char *checkOffSprName = "GJ_checkOff_001.png";
+    constexpr const char *checkOnSprName = "GJ_checkOn_001.png";
     constexpr const char *lockOpenSprName = "GJ_lock_open_001.png";
     constexpr const char *lockClosedSprName = "GJ_lock_001.png";
     constexpr const char *resetBtnSprName = "GJ_resetBtn_001.png";

@@ -10,6 +10,9 @@ public:
         onHsvValueChanged(widget->m_hsv);
     }
 
+    virtual bool supportsHsvApply() const { return false; }
+    virtual void onHsvApplyRequested() {}
+
 protected:
     ConfigureHSVWidget* m_hsvWidget = nullptr;
 
@@ -19,6 +22,11 @@ protected:
         m_hsvWidget->setZOrder(10);
         m_hsvWidget->setVisible(false);
         parent->addChildAtPosition(m_hsvWidget, anchor, offset);
+        if (supportsHsvApply()) {
+            if (auto applyBtn = m_hsvWidget->getChildByIDRecursive("harmony-hsv-apply"_spr)) {
+                applyBtn->setVisible(true);
+            }
+        }
     }
 
     void resetHsvWidget() {
