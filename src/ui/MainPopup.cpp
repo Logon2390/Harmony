@@ -317,9 +317,10 @@ void MainPopup::loadLastState() {
 void MainPopup::onReset(CCObject *) {
   geode::createQuickPopup(
     "Reset all colors",
-    "Are you sure you want to reset all colors? This "
-    "action will also <cg>release all locked colors </c> "
-    "and <cy>stop palette simulation if active.</c>",
+    "Are you sure you want to reset all colors? This will "
+    "<cg>release all locked colors</c> and <cy>clear all color links</c>. "
+    "If palette simulation is active, it will be stopped and every original "
+    "color restored, including skipped channels.",
     "Cancel", "Reset", [this](auto, bool btn2) {
       if (btn2) {
         handleReset();
@@ -816,10 +817,10 @@ void MainPopup::handleReset() {
   // reset HSV modes and values
   resetHsvState(true);
 
-  // stop simulation if active, this will also restore original colors
+  // clear setups first so stopping the simulation restores every channel, skipped ones included
+  simulation.clearSettings();
   if (simulation.isActive()) {
     simulation.toggleSimulation();
-    simulation.clearSettings();
     Notification::create("Simulation mode stopped, original colors restored", NotificationIcon::Info)->show();
   }
 

@@ -162,7 +162,7 @@ void SimulationSetupPopup::onInfo(CCObject *) {
 void SimulationSetupPopup::onResetAll(CCObject *) {
   geode::createQuickPopup(
     "Reset all colors settings",
-    "Are you sure you want to reset all colors settings? Skipped channels will be restored to their original color too.",
+    "Are you sure you want to reset all colors settings? This will <cy>clear all color links and skipped channels</c>. If palette simulation is active, linked channels will be restored to their original color.",
     "Cancel", "Reset", [this](auto, bool btn2) {
       if (btn2) {
         simulation.clearSettings();
