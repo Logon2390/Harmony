@@ -23,20 +23,6 @@ bool AdjacencyPopup::init(int colors) {
 
   m_labels = CCArray::create();
 
-  CCMenuItemToggler *toggler = CCMenuItemToggler::createWithSize(
-      "GJ_checkOff_001.png", "GJ_checkOn_001.png", this,
-      menu_selector(AdjacencyPopup::onGradientToggle), 0.5f);
-  toggler->setPosition({100, 100});
-  toggler->toggle(settings.isGradientActive());
-
-  auto optsMenu = this->m_mainLayer->getChildByID("button-menu");
-  optsMenu->addChildAtPosition(toggler, Anchor::Top, ccp(-50.f, -40.f));
-
-  CCLabelBMFont *label = CCLabelBMFont::create("Gradient mode", SpriteBuilder::bigFontName);
-  label->setScale(0.4f);
-  label->setAnchorPoint(ccp(0.f, 0.5f));
-  m_mainLayer->addChildAtPosition(label, Anchor::Top, ccp(-30.f, -40.f));
-
   m_slider = Slider::create(this, menu_selector(AdjacencyPopup::onSlider), 1.0f);
   m_slider->setPosition({200, 200});
   m_slider->setValue(0.5f);
@@ -176,12 +162,3 @@ void AdjacencyPopup::onSlider(CCObject *sender) {
   }
 }
 
-void AdjacencyPopup::onGradientToggle(CCObject *sender) {
-  auto toggler = static_cast<CCMenuItemToggler *>(sender);
-  bool isGradient = toggler->isToggled();
-  settings.toggleGradient();
-
-  if (!isGradient) settings.gradient();
-  else settings.palette();
-  updateGrid();
-}

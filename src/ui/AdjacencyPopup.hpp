@@ -20,5 +20,4 @@ protected:
     void updateGrid();
     void onCellClick(CCObject* sender);
     void onSlider(CCObject* sender);
-    void onGradientToggle(CCObject* sender);
 };

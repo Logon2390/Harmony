@@ -4,6 +4,8 @@
 #include "../ui/SavedPopup.hpp"
 #include "../ui/SettingsPopup.hpp"
 #include "../ui/SimulationPopup.hpp"
+#include <Geode/ui/Layout.hpp>
+#include <Geode/ui/SpacerNode.hpp>
 
 MainPopup *MainPopup::create() {
   auto popup = new MainPopup();
@@ -48,6 +50,14 @@ bool MainPopup::init() {
   auto settingsSpr = CCSprite::createWithSpriteFrameName(SpriteBuilder::optionsBtnSprName);
   settingsSpr->setScale(0.55f);
 
+  auto saveSpr = CircleButtonSprite::create(
+      CCSprite::createWithSpriteFrameName(SpriteBuilder::saveIconSprName),
+      CircleBaseColor::Green, CircleBaseSize::Tiny);
+  saveSpr->setTopRelativeScale(0.8f);
+  m_save = CCMenuItemSpriteExtra::create(saveSpr, this, menu_selector(MainPopup::onSavePalette));
+  m_save->setVisible(m_isLoaded);
+  m_save->setEnabled(m_isLoaded);
+
   m_hsvBtn = CCMenuItemSpriteExtra::create(hsvBtnSpr, this, menu_selector(MainPopup::onHsvToggle));
   m_hsvSplitBtn = CCMenuItemSpriteExtra::create(splitSpr, this, menu_selector(MainPopup::onHsvSplitToggle));
   m_hsvSplitBtn->setVisible(false);
@@ -60,6 +70,7 @@ bool MainPopup::init() {
       m_hideBtn,
       m_hsvBtn,
       m_hsvSplitBtn,
+      m_save,
       nullptr);
 
   RowLayout *mainLayout = RowLayout::create();
@@ -94,6 +105,27 @@ bool MainPopup::init() {
   optsBG->setColor(ccBLACK);
   optsBG->setOpacity(75);
   optsBG->setZOrder(1);
+
+  m_optsBar = CCMenu::create();
+  m_optsBar->setContentSize({400.f, 40.f});
+  m_optsBar->setLayout(RowLayout::create()
+                           ->setGap(10.f)
+                           ->setAxisAlignment(AxisAlignment::Start)
+                           ->setCrossAxisAlignment(AxisAlignment::Center)
+                           ->setCrossAxisLineAlignment(AxisAlignment::Center)
+                           ->setCrossAxisOverflow(false)
+                           ->setAutoScale(false));
+  optsBG->addChildAtPosition(m_optsBar, Anchor::Center, ccp(0.f, -12.5f));
+
+  m_gradientToggler = CCMenuItemToggler::createWithSize(
+      SpriteBuilder::checkOffSprName, SpriteBuilder::checkOnSprName, this,
+      menu_selector(MainPopup::onGradientToggle), 0.4f);
+  m_gradientToggler->toggle(manager.isGradientActive());
+  m_gradientToggler->setLayoutOptions(AxisLayoutOptions::create()->setNextGap(2.f));
+
+  m_gradientLabel = CCLabelBMFont::create("Gradient mode", SpriteBuilder::bigFontName);
+  m_gradientLabel->setScale(0.35f);
+  m_gradientLabel->setAnchorPoint(ccp(0.f, 0.5f));
 
   m_testModeBG = NineSlice::create(SpriteBuilder::backgroundSprName, {0.0f, 0.0f, 80.0f, 80.0f}, {20.f, 20.f, 20.f, 20.f});
   m_testModeBG->setAnchorPoint({1.f, 0.f});
@@ -177,56 +209,36 @@ bool MainPopup::init() {
   m_nameInput->hideBG();
   m_mainLayer->addChildAtPosition(m_nameInput, Anchor::TopLeft, ccp(10.f, -30.f));
 
-  CCMenu *mainMenu = CCMenu::create();
-  mainMenu->setContentSize(ccp(400.f, 25.f));
-  mainMenu->setScale(0.8f);
-
-  m_navMenu = CCMenu::create();
-  m_navMenu->setContentSize(ccp(60.f, 30.f));
-  m_navMenu->setScale(0.8f);
-
-  optsBG->addChildAtPosition(mainMenu, Anchor::Center, ccp(40.f, -12.5f));
-  optsBG->addChildAtPosition(m_navMenu, Anchor::Center, ccp(85.f, -12.5f));
-
   m_generateSpr = CircleButtonSprite::create(
       CCSprite::createWithSpriteFrameName("icon.png"_spr),
       CircleBaseColor::Cyan, CircleBaseSize::Tiny);
-
   m_generate = CCMenuItemSpriteExtra::create(m_generateSpr, this, menu_selector(MainPopup::onGeneratePalette));
-
-  ButtonSprite *saveSpr = ButtonSprite::create("Save");
-  m_save = CCMenuItemSpriteExtra::create(saveSpr, this, menu_selector(MainPopup::onSavePalette));
-  m_save->setAnchorPoint(ccp(0.f, 0.5f));
-  m_save->setScale(0.6f);
-  m_save->m_baseScale = 0.6f;
-  m_save->m_scaleMultiplier = 1.1f;
-
-  ButtonSprite *applySpr = ButtonSprite::create("Apply");
-  m_applyBtn = CCMenuItemSpriteExtra::create(applySpr, this, menu_selector(MainPopup::onApplyHsv));
-  m_applyBtn->setAnchorPoint(ccp(0.f, 0.5f));
-  m_applyBtn->setScale(0.6f);
-  m_applyBtn->m_baseScale = 0.6f;
-  m_applyBtn->m_scaleMultiplier = 1.1f;
-  m_applyBtn->setVisible(false);
+  m_generate->setScale(0.8f);
+  m_generate->m_baseScale = 0.8f;
 
   CCSprite *prevSprite = SpriteBuilder::createArrow(ArrowSprite::Cyan);
   CCSprite *nextSprite = SpriteBuilder::createArrow(ArrowSprite::Cyan, true);
   m_prev = CCMenuItemSpriteExtra::create(prevSprite, this, menu_selector(MainPopup::onPrevPalette));
   m_next = CCMenuItemSpriteExtra::create(nextSprite, this, menu_selector(MainPopup::onNextPalette));
-
-  m_navMenu->setEnabled(false);
-  m_navMenu->setVisible(false);
-
-  m_navMenu->addChildAtPosition(m_prev, Anchor::Center, ccp(70.f, 0.f));
-  m_navMenu->addChildAtPosition(m_next, Anchor::Center, ccp(100.f, 0.f));
-  m_navMenu->addChildAtPosition(m_save, Anchor::Center, ccp(-225.f, 0.f));
-  m_navMenu->addChildAtPosition(m_applyBtn, Anchor::Center, ccp(-160.f, 0.f));
-  mainMenu->addChildAtPosition(m_generate, Anchor::Center, ccp(197.5f, 0.f));
+  m_prev->setScale(0.8f);
+  m_prev->m_baseScale = 0.8f;
+  m_next->setScale(0.8f);
+  m_next->m_baseScale = 0.8f;
+  m_prev->setVisible(false);
+  m_next->setVisible(false);
 
   m_infoLabel = CCLabelBMFont::create("", SpriteBuilder::bigFontName);
   m_infoLabel->setScale(0.35f);
   m_infoLabel->setAnchorPoint(ccp(0.f, 0.5f));
-  optsBG->addChildAtPosition(m_infoLabel, Anchor::Left, ccp(10.f, -10.5f));
+  m_infoLabel->setVisible(m_isLoaded);
+
+  m_optsBar->addChild(m_infoLabel);
+  m_optsBar->addChild(m_gradientToggler);
+  m_optsBar->addChild(m_gradientLabel);
+  m_optsBar->addChild(SpacerNode::create());
+  m_optsBar->addChild(m_prev);
+  m_optsBar->addChild(m_next);
+  m_optsBar->addChild(m_generate);
 
   CCLabelBMFont *simulationLabel = CCLabelBMFont::create("Palette Simulation Mode", SpriteBuilder::goldFontName);
   simulationLabel->setScale(0.4f);
@@ -289,9 +301,8 @@ bool MainPopup::init() {
   }
 
   optionsMenu->updateLayout();
-  mainMenu->updateLayout();
+  m_optsBar->updateLayout();
   m_colorsMenu->updateLayout();
-  m_navMenu->updateLayout();
   m_testMenu->updateLayout();
 
   m_toggleHandle = SimulationToggledEvent().listen([this]() {
@@ -479,7 +490,6 @@ void MainPopup::onHsvValueChanged(const ccHSVValue &value) {
 
 void MainPopup::applyHsv() {
   updateColorSprites(manager.getCurrentPalette().colors);
-  updateApplyButton();
 }
 
 void MainPopup::updateHsvLayout() {
@@ -497,20 +507,6 @@ void MainPopup::updateHsvLayout() {
   }
 }
 
-void MainPopup::updateApplyButton() {
-  if (!m_applyBtn) return;
-
-  // the value is "modified" when it differs from identity
-  bool modified = (m_singleHsvIndex >= 0)
-                      ? !ColorUtils::isHsvIdentity(m_singleHsvValue)
-                      : !ColorUtils::isHsvIdentity(m_hsvValue);
-
-  bool visible = m_hsvMode && modified;
-  m_applyBtn->setVisible(visible);
-
-  if (visible && m_navMenu) m_navMenu->updateLayout();
-}
-
 void MainPopup::resetHsvState(bool resetValues) {
   m_hsvMode = false;
   m_hsvSplit = false;
@@ -523,7 +519,7 @@ void MainPopup::resetHsvState(bool resetValues) {
   }
 }
 
-void MainPopup::onApplyHsv(CCObject *) {
+void MainPopup::onHsvApplyRequested() {
   bool single = m_singleHsvIndex >= 0;
   geode::createQuickPopup(
       "Apply HSV",
@@ -691,13 +687,14 @@ void MainPopup::updateColorSprites(std::vector<std::string> colors) {
   // sync visibility of the color menu with the color button
   handleHide(m_showColorMenu);
   m_colorsMenu->updateLayout();
-  updateApplyButton();
 }
 
 void MainPopup::updateInfoLabel() {
-  if (!m_isLoaded)
-    return m_infoLabel->setString("");
   m_infoLabel->setVisible(m_isLoaded);
+  if (!m_isLoaded) {
+    m_infoLabel->setString("");
+    return;
+  }
   m_infoLabel->setString(fmt::format("Results: {} - {}",
                                      service.getPalettePool().currentItem + 1,
                                      service.getPoolSize())
@@ -737,14 +734,9 @@ void MainPopup::updateColorButton(CCMenuItemSpriteExtra *btn, int index, int lim
 }
 
 void MainPopup::updateNavigationButtons() {
-  if (m_isLoaded) {
-    bool hasMultipleItems = service.getPoolSize() > 1;
-    m_prev->setVisible(hasMultipleItems);
-    m_next->setVisible(hasMultipleItems);
-  }
-
-  m_navMenu->setEnabled(m_isLoaded);
-  m_navMenu->setVisible(m_isLoaded);
+  bool hasMultipleItems = m_isLoaded && service.getPoolSize() > 1;
+  m_prev->setVisible(hasMultipleItems);
+  m_next->setVisible(hasMultipleItems);
 }
 
 void MainPopup::updateLockButton(int index, bool locked) {
@@ -774,13 +766,21 @@ void MainPopup::updateSingleHsvButton(int index) {
 void MainPopup::updateSaveButton() {
   m_save->setVisible(m_isLoaded);
   m_save->setEnabled(m_isLoaded);
+  if (auto menu = m_save->getParent()) {
+    static_cast<CCMenu *>(menu)->updateLayout();
+  }
   if (!m_isLoaded) return;
 
   bool isLoaded = SettingsManager::get().isLoaded(manager.getCurrentPalette().id);
-  std::string title = isLoaded ? "Update" : "Save";
-  ButtonSprite *saveSpr = static_cast<ButtonSprite *>(m_save->getNormalImage());
-  saveSpr->setString(title.c_str());
-  saveSpr->updateBGImage(isLoaded ? "GJ_button_03.png" : "GJ_button_01.png");
+  if (isLoaded != m_saveIsUpdate) {
+    m_saveIsUpdate = isLoaded;
+    SpriteBuilder::setCircleButtonColor(m_save, isLoaded, 0.8f);
+  }
+}
+
+void MainPopup::onGradientToggle(CCObject *) {
+  manager.toggleGradient();
+  manager.updateAdjacency();
 }
 
 void MainPopup::updateNameInput() {
@@ -804,6 +804,7 @@ void MainPopup::updateUI() {
   updateSaveButton();
   updateNameInput();
   updateNavigationButtons();
+  m_optsBar->updateLayout();
   updateTestButton();
   updateSimulationLabels();
 }

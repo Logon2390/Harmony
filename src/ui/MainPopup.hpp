@@ -32,14 +32,16 @@ protected:
     CircleButtonSprite* m_generateSpr;
     CCMenuItemSpriteExtra* m_generate;
     CCMenuItemSpriteExtra* m_save;
-    CCMenuItemSpriteExtra* m_applyBtn;
     CCMenuItemSpriteExtra* m_test;
+    CCMenuItemToggler* m_gradientToggler;
+    CCLabelBMFont* m_gradientLabel;
+    bool m_saveIsUpdate = false;
     CCMenuItemSpriteExtra* m_prev;
     CCMenuItemSpriteExtra* m_next;
     CCMenuItemSpriteExtra* m_hsvBtn;
     CCMenuItemSpriteExtra* m_hsvSplitBtn;
     CCMenuItemSpriteExtra* m_hideBtn;
-    CCMenu* m_navMenu;
+    CCMenu* m_optsBar;
     CCMenu* m_colorsMenu;
     CCMenu* m_testMenu;
     NineSlice* m_testModeBG = nullptr;
@@ -60,9 +62,10 @@ protected:
     void loadLastState();
 
     void onHsvValueChanged(const ccHSVValue& value) override;
+    bool supportsHsvApply() const override { return true; }
+    void onHsvApplyRequested() override;
     void applyHsv();
     void updateHsvLayout();
-    void updateApplyButton();
     void resetHsvState(bool resetValues);
 
     void onReset(CCObject* sender);
@@ -75,7 +78,7 @@ protected:
     void onSavePalette(CCObject* sender);
     void onHsvToggle(CCObject* sender);
     void onHsvSplitToggle(CCObject* sender);
-    void onApplyHsv(CCObject* sender);
+    void onGradientToggle(CCObject* sender);
     void onNextPalette(CCObject* sender);
     void onPrevPalette(CCObject* sender);
     void onLockColorChannel(CCObject* sender);
