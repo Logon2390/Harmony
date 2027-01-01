@@ -1,5 +1,5 @@
 #pragma once
-#include "../events/SimulationEvents.hpp"
+#include "../events/Events.hpp"
 #include "../managers/SimulationManager.hpp"
 #include "../managers/SettingsManager.hpp"
 #include "../network/HueMintService.hpp"

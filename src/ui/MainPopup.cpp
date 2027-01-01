@@ -322,11 +322,6 @@ bool MainPopup::init() {
     updateColorSprites(manager.getCurrentPalette().colors);
     updateUI();
   });
-  m_gradientHandle = GradientToggledEvent().listen([this]() {
-    if (m_gradientToggler->isToggled() != manager.isGradientActive()) {
-      m_gradientToggler->toggle(manager.isGradientActive());
-    }
-  });
 
   KeybindManager::get().setPopupActions(
       [this]() {
@@ -388,6 +383,7 @@ void MainPopup::onSettings(CCObject *) {
   auto settingsPopup = SettingsPopup::create();
   settingsPopup->show();
   settingsPopup->onColorsChanged = [this]() {
+    syncGradientToggler();
     updateColorSprites(manager.getCurrentPalette().colors);
   };
 }
@@ -808,6 +804,7 @@ void MainPopup::updateSaveButton() {
 
 void MainPopup::onGradientToggle(CCObject *) {
   manager.toggleGradient();
+  syncGradientToggler();
 }
 
 void MainPopup::updateNameInput() {
@@ -879,6 +876,13 @@ int MainPopup::getCurrentColorLimit() {
   requested colors */
   int limit = isCustomPalette ? manager.getCurrentPalette().colors.size() : manager.getRequest().num_colors;
   return limit;
+}
+
+void MainPopup::syncGradientToggler() {
+  bool active = manager.isGradientActive();
+  if (m_gradientToggler->isToggled() != active) {
+    m_gradientToggler->toggle(active);
+  }
 }
 
 bool MainPopup::hasModalOpen() const {

@@ -1,5 +1,5 @@
 #include "SettingsManager.hpp"
-#include "../events/SimulationEvents.hpp"
+#include "../events/Events.hpp"
 #include "../network/HueMintService.hpp"
 #include "../utils/ColorUtils.hpp"
 
@@ -217,10 +217,8 @@ void SettingsManager::clearLoaded()
 
 void SettingsManager::resetSettings() 
 {
-    bool gradientChanged = m_isGradientActive;
     m_isGradientActive = false;
     m_request = m_defaultRequest;
-    if (gradientChanged) GradientToggledEvent().send();
 }
 
 int SettingsManager::getPresetBase(const std::string &preset) {
@@ -353,7 +351,6 @@ bool SettingsManager::isGradientActive() {
 void SettingsManager::toggleGradient() {
     m_isGradientActive = !m_isGradientActive;
     updateAdjacency();
-    GradientToggledEvent().send();
 }
 
 void SettingsManager::updateAdjacency() {

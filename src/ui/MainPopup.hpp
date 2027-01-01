@@ -1,5 +1,5 @@
 #pragma once
-#include "../events/SimulationEvents.hpp"
+#include "../events/Events.hpp"
 #include "../managers/SettingsManager.hpp"
 #include "../managers/DataManager.hpp"
 #include "../managers/SimulationManager.hpp"
@@ -23,7 +23,6 @@ protected:
     geode::ListenerHandle m_toggleHandle;
     geode::ListenerHandle m_colorSettingsHandle;
     geode::ListenerHandle m_paletteHandle;
-    geode::ListenerHandle m_gradientHandle;
     Ref<CCArray> m_colorButtons;
     TextInput* m_nameInput;
     LoadingSpinner* m_spinner = nullptr;
@@ -101,6 +100,7 @@ protected:
     void updateSaveButton();
     void updateNameInput();
     void updateTestButton();
+    void syncGradientToggler();
     void updateUI();
 
     void handleReset();

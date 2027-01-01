@@ -1,5 +1,5 @@
 #include "SimulationManager.hpp"
-#include "../events/SimulationEvents.hpp"
+#include "../events/Events.hpp"
 #include "../network/HueMintService.hpp"
 #include "../utils/ColorUtils.hpp"
 
