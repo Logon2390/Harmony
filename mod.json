@@ -9,6 +9,64 @@
 	"version": "v1.2.0",
 	"developer": "Logon",
 	"description": "Color palette generator for Geometry Dash.",
+	"settings": {
+		"generate-palette-keybind": {
+			"type": "keybind",
+			"name": "Generate New Palette",
+			"description": "Generates a new palette with the current settings.",
+			"default": "Space",
+			"category": "editor"
+		},
+		"next-palette-keybind": {
+			"type": "keybind",
+			"name": "Next Palette",
+			"description": "Selects the next palette in the current results.",
+			"default": "Right",
+			"category": "editor"
+		},
+		"prev-palette-keybind": {
+			"type": "keybind",
+			"name": "Previous Palette",
+			"description": "Selects the previous palette in the current results.",
+			"default": "Left",
+			"category": "editor"
+		},
+		"save-palette-keybind": {
+			"type": "keybind",
+			"name": "Save Palette",
+			"description": "Saves the current palette, or updates it if it is already loaded.",
+			"default": "Ctrl+S",
+			"category": "editor"
+		},
+		"toggle-gradient-keybind": {
+			"type": "keybind",
+			"name": "Toggle Gradient Mode",
+			"description": "Enables or disables gradient mode.",
+			"default": "Ctrl+G",
+			"category": "editor"
+		},
+		"simulation-next-palette-keybind": {
+			"type": "keybind",
+			"name": "Simulation: Next Palette",
+			"description": "Selects the next palette in the simulation overlay.",
+			"default": "Ctrl+Right",
+			"category": "editor"
+		},
+		"simulation-prev-palette-keybind": {
+			"type": "keybind",
+			"name": "Simulation: Previous Palette",
+			"description": "Selects the previous palette in the simulation overlay.",
+			"default": "Ctrl+Left",
+			"category": "editor"
+		},
+		"simulation-shuffle-keybind": {
+			"type": "keybind",
+			"name": "Simulation: Shuffle Palette",
+			"description": "Shuffles the current palette colors in the simulation overlay.",
+			"default": "Ctrl+R",
+			"category": "editor"
+		}
+	},
 	"dependencies": {
 		"geode.node-ids": ">=v1.25.1"
 	},

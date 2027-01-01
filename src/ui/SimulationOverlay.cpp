@@ -1,5 +1,6 @@
 #include "SimulationOverlay.hpp"
 #include "../builders/SpriteBuilder.hpp"
+#include "../managers/KeybindManager.hpp"
 
 SimulationOverlay *SimulationOverlay::create(bool isLiveColorsEnabled, float positionY) {
   auto overlay = new SimulationOverlay();
@@ -9,6 +10,10 @@ SimulationOverlay *SimulationOverlay::create(bool isLiveColorsEnabled, float pos
   }
   delete overlay;
   return nullptr;
+}
+
+SimulationOverlay::~SimulationOverlay() {
+  KeybindManager::get().clearOverlayActions();
 }
 
 void SimulationOverlay::onToggleVisibility() {
@@ -121,6 +126,17 @@ bool SimulationOverlay::init(bool isLiveColorsEnabled, float positionY) {
   m_paletteHandle = PaletteChangedEvent().listen([this]() {
     this->refresh();
   });
+
+  KeybindManager::get().setOverlayActions(
+      [this]() {
+        if (isVisible() && service.getPoolSize() > 1) onNext(nullptr);
+      },
+      [this]() {
+        if (isVisible() && service.getPoolSize() > 1) onPrev(nullptr);
+      },
+      [this]() {
+        if (isVisible() && service.getPoolSize() > 0) onShuffle(nullptr);
+      });
 
   updateUI();
   m_menu->updateLayout();

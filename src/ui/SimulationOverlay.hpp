@@ -12,6 +12,7 @@ using namespace geode::prelude;
 class SimulationOverlay : public NineSlice, public HsvWidgetHost {
 public:
     static SimulationOverlay* create(bool isLiveColorsEnabled, float positionY);
+    ~SimulationOverlay();
 
     void onToggleVisibility();
     void refresh();

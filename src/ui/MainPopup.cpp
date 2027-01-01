@@ -4,6 +4,7 @@
 #include "../ui/SavedPopup.hpp"
 #include "../ui/SettingsPopup.hpp"
 #include "../ui/SimulationPopup.hpp"
+#include "../managers/KeybindManager.hpp"
 #include <Geode/ui/Layout.hpp>
 #include <Geode/ui/SpacerNode.hpp>
 
@@ -15,6 +16,10 @@ MainPopup *MainPopup::create() {
   }
   delete popup;
   return nullptr;
+}
+
+MainPopup::~MainPopup() {
+  KeybindManager::get().clearPopupActions();
 }
 
 bool MainPopup::init() {
@@ -322,6 +327,23 @@ bool MainPopup::init() {
       m_gradientToggler->toggle(manager.isGradientActive());
     }
   });
+
+  KeybindManager::get().setPopupActions(
+      [this]() {
+        if (!hasModalOpen()) onGeneratePalette(nullptr);
+      },
+      [this]() {
+        if (!hasModalOpen() && m_isLoaded && service.getPoolSize() > 1) onNextPalette(nullptr);
+      },
+      [this]() {
+        if (!hasModalOpen() && m_isLoaded && service.getPoolSize() > 1) onPrevPalette(nullptr);
+      },
+      [this]() {
+        if (!hasModalOpen() && m_isLoaded && service.getPoolSize() > 0) onSavePalette(nullptr);
+      },
+      [this]() {
+        if (!hasModalOpen()) onGradientToggle(nullptr);
+      });
   return true;
 }
 
@@ -857,4 +879,9 @@ int MainPopup::getCurrentColorLimit() {
   requested colors */
   int limit = isCustomPalette ? manager.getCurrentPalette().colors.size() : manager.getRequest().num_colors;
   return limit;
+}
+
+bool MainPopup::hasModalOpen() const {
+  auto* scene = CCDirector::get()->getRunningScene();
+  return scene && scene->getChildByType<FLAlertLayer>(1) != nullptr;
 }

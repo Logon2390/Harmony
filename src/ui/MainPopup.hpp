@@ -12,6 +12,7 @@ using namespace geode::prelude;
 class MainPopup : public Popup, public HsvWidgetHost {
 public:
     static MainPopup* create();
+    ~MainPopup();
 
 protected:
     ColorUtils& utils = ColorUtils::get();
@@ -105,5 +106,6 @@ protected:
     void handleReset();
     void handleHide(bool show);
 
+    bool hasModalOpen() const;
     int getCurrentColorLimit();
 };
