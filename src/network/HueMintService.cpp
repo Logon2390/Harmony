@@ -32,11 +32,15 @@ int HueMintService::getSecondsUntilNextSlot() {
 }
 
 bool HueMintService::request(std::function<void(Palette, RequestStatus)> onComplete) {
+  if (m_isRequesting) {
+    return false;
+  }
   if (isRateLimited()) {
     onComplete(Palette{}, RequestStatus::RateLimited);
     return false;
   }
 
+  m_isRequesting = true;
   auto req = web::WebRequest();
   matjson::Value request = manager.getRequest();
   req.header("Content-Type", "application/json");
@@ -44,6 +48,7 @@ bool HueMintService::request(std::function<void(Palette, RequestStatus)> onCompl
   req.bodyJSON(request);
 
   m_listener.spawn(req.post(m_url), [this, onComplete](web::WebResponse res) {
+    m_isRequesting = false;
     if (res.ok()) {
       ResponseBody parsed = res.json()
         .unwrapOrElse([]() { return ResponseBody{}; })

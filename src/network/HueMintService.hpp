@@ -29,6 +29,7 @@ public:
   PaletteResult &getPalettePool() { return m_currentPaletteResult; }
   int getPoolSize() { return static_cast<int>(m_currentPaletteResult.palettes.size()); } 
   bool request(std::function<void(Palette, RequestStatus)> onComplete);
+  bool isRequesting() const { return m_isRequesting; }
   int getRemainingRequests();
   int getSecondsUntilNextSlot();
 
@@ -39,6 +40,7 @@ private:
   void pruneExpiredTimers();
   bool isRateLimited();
   PaletteResult m_currentPaletteResult;
+  bool m_isRequesting = false;
   PaletteResult mapPaletteResult(ResponseBody response);
   async::TaskHolder<web::WebResponse> m_listener;
   std::string m_url;

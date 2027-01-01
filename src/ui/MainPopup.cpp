@@ -388,6 +388,7 @@ void MainPopup::onColorChannel(CCObject *sender) {
 }
 
 void MainPopup::onGeneratePalette(CCObject *) {
+  if (service.isRequesting()) return;
   m_spinner = LoadingSpinner::create(15.f);
   m_generateSpr->getTopNode()->setVisible(false);
   m_generate->addChildAtPosition(m_spinner, Anchor::Center);
