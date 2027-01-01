@@ -12,3 +12,7 @@ struct SimulationColorSettingsChangedEvent : geode::Event<SimulationColorSetting
 struct PaletteChangedEvent : geode::Event<PaletteChangedEvent, void()> {
     using Event::Event;
 };
+
+struct GradientToggledEvent : geode::Event<GradientToggledEvent, void()> {
+    using Event::Event;
+};

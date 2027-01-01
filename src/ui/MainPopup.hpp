@@ -22,6 +22,7 @@ protected:
     geode::ListenerHandle m_toggleHandle;
     geode::ListenerHandle m_colorSettingsHandle;
     geode::ListenerHandle m_paletteHandle;
+    geode::ListenerHandle m_gradientHandle;
     Ref<CCArray> m_colorButtons;
     TextInput* m_nameInput;
     LoadingSpinner* m_spinner = nullptr;

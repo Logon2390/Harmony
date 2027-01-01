@@ -317,6 +317,11 @@ bool MainPopup::init() {
     updateColorSprites(manager.getCurrentPalette().colors);
     updateUI();
   });
+  m_gradientHandle = GradientToggledEvent().listen([this]() {
+    if (m_gradientToggler->isToggled() != manager.isGradientActive()) {
+      m_gradientToggler->toggle(manager.isGradientActive());
+    }
+  });
   return true;
 }
 
@@ -780,7 +785,6 @@ void MainPopup::updateSaveButton() {
 
 void MainPopup::onGradientToggle(CCObject *) {
   manager.toggleGradient();
-  manager.updateAdjacency();
 }
 
 void MainPopup::updateNameInput() {
