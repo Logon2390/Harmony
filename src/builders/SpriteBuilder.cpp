@@ -1,5 +1,4 @@
 #include "SpriteBuilder.hpp"
-#include <Geode/ui/BasedButtonSprite.hpp>
 
 CCSprite *SpriteBuilder::createArrow(ArrowSprite sprite, bool flipped, float scale)
 {

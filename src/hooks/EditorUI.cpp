@@ -1,9 +1,6 @@
 #include <Geode/modify/EditorUI.hpp>
 #include "../ui/MainPopup.hpp"
 #include "../ui/SimulationOverlay.hpp"
-#include "../managers/DataManager.hpp"
-#include "../managers/SimulationManager.hpp"
-#include "../utils/ColorUtils.hpp"
 
 using namespace geode::prelude;
 

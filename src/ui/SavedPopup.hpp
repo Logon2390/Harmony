@@ -1,5 +1,4 @@
 #pragma once
-#include "../managers/DataManager.hpp"
 #include "../managers/SettingsManager.hpp"
 
 using namespace geode::prelude;

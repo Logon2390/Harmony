@@ -1,5 +1,4 @@
 #include "KeybindManager.hpp"
-#include <Geode/loader/ModEvent.hpp>
 
 geode::ListenerHandle KeybindManager::bindKeybind(const char* settingKey, Action& action) {
     return KeybindSettingPressedEventV3(Mod::get(), settingKey).listen(

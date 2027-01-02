@@ -1,7 +1,5 @@
 #pragma once
 #include "../managers/SettingsManager.hpp"
-#include "../managers/DataManager.hpp"
-#include <Geode/utils/web.hpp>
 #include <chrono>
 #include <deque>
 

@@ -1,5 +1,4 @@
 #pragma once
-#include <Geode/Geode.hpp>
 
 struct SimulationToggledEvent : geode::Event<SimulationToggledEvent, void()> {
     using Event::Event;

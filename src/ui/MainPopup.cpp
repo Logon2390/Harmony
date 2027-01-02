@@ -6,8 +6,6 @@
 #include "../ui/SettingsPopup.hpp"
 #include "../ui/SimulationPopup.hpp"
 #include "../managers/KeybindManager.hpp"
-#include <Geode/ui/Layout.hpp>
-#include <Geode/ui/SpacerNode.hpp>
 
 MainPopup *MainPopup::create() {
   auto popup = new MainPopup();

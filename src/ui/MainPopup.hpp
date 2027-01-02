@@ -1,10 +1,8 @@
 #pragma once
 #include "../events/Events.hpp"
 #include "../managers/SettingsManager.hpp"
-#include "../managers/DataManager.hpp"
 #include "../managers/SimulationManager.hpp"
 #include "../network/HueMintService.hpp"
-#include "../utils/ColorUtils.hpp"
 #include "HsvWidgetHost.hpp"
 
 using namespace geode::prelude;

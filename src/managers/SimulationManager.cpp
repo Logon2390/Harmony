@@ -1,7 +1,6 @@
 #include "SimulationManager.hpp"
 #include "../events/Events.hpp"
 #include "../network/HueMintService.hpp"
-#include "../utils/ColorUtils.hpp"
 
 SettingsManager& settings = SettingsManager::get();
 

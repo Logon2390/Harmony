@@ -1,7 +1,4 @@
 #pragma once
-#include <Geode/ui/NineSlice.hpp>
-#include <Geode/ui/TextInput.hpp>
-#include "../managers/SettingsManager.hpp"
 #include "../network/HueMintService.hpp"
 
 using namespace geode::prelude;

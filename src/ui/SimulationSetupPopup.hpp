@@ -1,8 +1,6 @@
 #pragma once
 #include "../network/HueMintService.hpp"
 #include "../managers/SimulationManager.hpp"
-#include "../managers/SettingsManager.hpp"
-#include "../utils/ColorUtils.hpp"
 
 using namespace geode::prelude;
 

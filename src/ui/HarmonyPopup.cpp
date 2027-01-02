@@ -1,6 +1,5 @@
 #include "HarmonyPopup.hpp"
 #include "../builders/SpriteBuilder.hpp"
-#include "../utils/ColorUtils.hpp"
 
 HarmonyPopup *HarmonyPopup::create(ccColor3B const &color) {
   auto popup = new HarmonyPopup();

@@ -1,5 +1,4 @@
 #pragma once
-#include <Geode/ui/ColorPickPopup.hpp>
 #include "../managers/HarmonyManager.hpp"
 
 using namespace geode::prelude;

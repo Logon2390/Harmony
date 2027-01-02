@@ -1,6 +1,5 @@
 #include "HueMintService.hpp"
 #include "../events/Events.hpp"
-#include "../managers/SettingsManager.hpp"
 
 SettingsManager &manager = SettingsManager::get();
 
