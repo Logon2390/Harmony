@@ -80,6 +80,7 @@ protected:
     void onHsvToggle(CCObject* sender);
     void onHsvSplitToggle(CCObject* sender);
     void onGradientToggle(CCObject* sender);
+    void toggleGradient();
     void onNextPalette(CCObject* sender);
     void onPrevPalette(CCObject* sender);
     void onLockColorChannel(CCObject* sender);

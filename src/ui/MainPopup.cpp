@@ -337,7 +337,7 @@ bool MainPopup::init() {
         if (!hasModalOpen() && m_isLoaded && service.getPoolSize() > 0) onSavePalette(nullptr);
       },
       [this]() {
-        if (!hasModalOpen()) onGradientToggle(nullptr);
+        if (!hasModalOpen()) toggleGradient();
       });
   return true;
 }
@@ -804,6 +804,10 @@ void MainPopup::updateSaveButton() {
 
 void MainPopup::onGradientToggle(CCObject *) {
   manager.toggleGradient();
+}
+
+void MainPopup::toggleGradient() {
+  manager.toggleGradient();
   syncGradientToggler();
 }
 
@@ -879,10 +883,7 @@ int MainPopup::getCurrentColorLimit() {
 }
 
 void MainPopup::syncGradientToggler() {
-  bool active = manager.isGradientActive();
-  if (m_gradientToggler->isToggled() != active) {
-    m_gradientToggler->toggle(active);
-  }
+  m_gradientToggler->toggle(manager.isGradientActive());
 }
 
 bool MainPopup::hasModalOpen() const {
