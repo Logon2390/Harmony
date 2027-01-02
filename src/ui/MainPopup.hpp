@@ -33,6 +33,7 @@ protected:
     CircleButtonSprite* m_generateSpr;
     CCMenuItemSpriteExtra* m_generate;
     CCMenuItemSpriteExtra* m_save;
+    CCMenuItemSpriteExtra* m_historyBtn;
     CCMenuItemSpriteExtra* m_test;
     CCMenuItemToggler* m_gradientToggler;
     CCLabelBMFont* m_gradientLabel;
@@ -71,6 +72,7 @@ protected:
 
     void onReset(CCObject* sender);
     void onSave(CCObject* sender);
+    void onHistory(CCObject* sender);
     void onHide(CCObject* sender);
     void onInfo(CCObject* sender);
     void onSettings(CCObject* sender);
@@ -99,11 +101,13 @@ protected:
     void updateLockButton(int index, bool locked);
     void updateSingleHsvButton(int index);
     void updateSaveButton();
+    void updateHistoryButton();
     void updateNameInput();
     void updateTestButton();
     void syncGradientToggler();
     void updateUI();
 
+    void applyLoadedPalette();
     void handleReset();
     void handleHide(bool show);
 

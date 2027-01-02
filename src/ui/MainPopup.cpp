@@ -1,5 +1,6 @@
 #include "MainPopup.hpp"
 #include "../builders/SpriteBuilder.hpp"
+#include "../ui/HistoryPopup.hpp"
 #include "../ui/HarmonyPopup.hpp"
 #include "../ui/SavedPopup.hpp"
 #include "../ui/SettingsPopup.hpp"
@@ -63,6 +64,11 @@ bool MainPopup::init() {
   m_save->setVisible(m_isLoaded);
   m_save->setEnabled(m_isLoaded);
 
+  auto historySpr = CircleButtonSprite::create(
+      CCSprite::createWithSpriteFrameName(SpriteBuilder::recentIconSprName),
+      CircleBaseColor::Green, CircleBaseSize::Tiny);
+  m_historyBtn = CCMenuItemSpriteExtra::create(historySpr, this, menu_selector(MainPopup::onHistory));
+
   m_hsvBtn = CCMenuItemSpriteExtra::create(hsvBtnSpr, this, menu_selector(MainPopup::onHsvToggle));
   m_hsvSplitBtn = CCMenuItemSpriteExtra::create(splitSpr, this, menu_selector(MainPopup::onHsvSplitToggle));
   m_hsvSplitBtn->setVisible(false);
@@ -75,6 +81,7 @@ bool MainPopup::init() {
       m_hideBtn,
       m_hsvBtn,
       m_hsvSplitBtn,
+      m_historyBtn,
       m_save,
       nullptr);
 
@@ -305,6 +312,7 @@ bool MainPopup::init() {
     updateColorSprites(manager.getCurrentPalette().colors);
   }
 
+  updateHistoryButton();
   optionsMenu->updateLayout();
   m_optsBar->updateLayout();
   m_colorsMenu->updateLayout();
@@ -361,15 +369,24 @@ void MainPopup::onReset(CCObject *) {
     });
 }
 
+void MainPopup::applyLoadedPalette() {
+  m_isLoaded = service.getPoolSize() > 0;
+  updateUI();
+  if (service.getPalettePool().currentItem == service.getPoolSize() - 1 || service.getPoolSize() == 0) {
+    updateColorSprites(manager.getCurrentPalette().colors);
+  }
+}
+
 void MainPopup::onSave(CCObject *) {
   SavedPopup *popup = SavedPopup::create();
-  popup->onLoadPalette = [this]() {
-    this->m_isLoaded = service.getPoolSize() > 0;
-    this->updateUI();
-    if (this->service.getPalettePool().currentItem == this->service.getPoolSize() - 1 || this->service.getPoolSize() == 0) {
-      updateColorSprites(manager.getCurrentPalette().colors);
-    }
-  };
+  popup->onLoadPalette = [this]() { applyLoadedPalette(); };
+  popup->show();
+}
+
+void MainPopup::onHistory(CCObject *) {
+  HistoryPopup *popup = HistoryPopup::create();
+  popup->onLoadPalette = [this]() { applyLoadedPalette(); };
+  popup->onHistoryCleared = [this]() { updateHistoryButton(); };
   popup->show();
 }
 
@@ -828,9 +845,21 @@ void MainPopup::updateTestButton() {
   testSpr->setDisplayFrame(CCSpriteFrameCache::sharedSpriteFrameCache()->spriteFrameByName(frame));
 }
 
+void MainPopup::updateHistoryButton() {
+  bool hasHistory = !data.getHistory().empty();
+  if (m_historyBtn->isVisible() == hasHistory) return;
+
+  m_historyBtn->setVisible(hasHistory);
+  m_historyBtn->setEnabled(hasHistory);
+  if (auto menu = m_historyBtn->getParent()) {
+    static_cast<CCMenu *>(menu)->updateLayout();
+  }
+}
+
 void MainPopup::updateUI() {
   updateInfoLabel();
   updateSaveButton();
+  updateHistoryButton();
   updateNameInput();
   updateNavigationButtons();
   m_optsBar->updateLayout();
