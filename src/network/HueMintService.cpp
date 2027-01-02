@@ -75,6 +75,7 @@ PaletteResult HueMintService::mapPaletteResult(ResponseBody response) {
     result.currentItem = 0;
     result.totalItems = response.results.size();
 
+    std::vector<std::vector<std::string>> generated;
     for (const auto& palette : response.results) {
       result.palettes.push_back(SavedPalette{
         .id = "",
@@ -82,8 +83,10 @@ PaletteResult HueMintService::mapPaletteResult(ResponseBody response) {
         .name = "Palette name",
         .isFavorite = false
       });
+      generated.push_back(palette.colors);
     }
 
+    DataManager::get().addHistory(generated);
     m_currentPaletteResult = result;
     PaletteChangedEvent().send();
     return result;

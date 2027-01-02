@@ -1,17 +1,20 @@
 #include "DataManager.hpp"
 #include "../network/HueMintService.hpp"
 #include "../managers/SettingsManager.hpp"
+#include "../utils/Formatters.hpp"
 
-void DataManager::create(SavedPalette& palette, const std::string &name) {
+void DataManager::create(SavedPalette& palette, const std::string &name, bool trim) {
 
-  auto id = random::generateUUID();
-  palette.id = id;
+  // keep an existing stable id (history / pool palettes); only brand new palettes get one
+  if (palette.id.empty()) {
+    palette.id = random::generateUUID();
+  }
   palette.name = name;
 
   SavedPalette copy = palette;
   
   // if the palette has more colors than the current setting, trim it to avoid saving unnecessary colors
-  if (SettingsManager::get().getRequest().num_colors < palette.colors.size()) {
+  if (trim && SettingsManager::get().getRequest().num_colors < palette.colors.size()) {
     copy.colors.resize(SettingsManager::get().getRequest().num_colors);
   }
 
@@ -124,4 +127,57 @@ SavedPalette DataManager::getPaletteByID(const std::string &id)
         return *it;
     }
     return SavedPalette();
+}
+
+bool DataManager::exists(const std::string &id)
+{
+    if (id.empty()) return false;
+
+    auto &palettes = load();
+    return std::any_of(palettes.begin(), palettes.end(),
+                       [&id](const SavedPalette &p) { return p.id == id; });
+}
+
+std::vector<PaletteHistoryEntry>& DataManager::getHistory()
+{
+    if (!m_historyLoaded) {
+        m_historyLoaded = true;
+        m_history = Mod::get()->getSavedValue<std::vector<PaletteHistoryEntry>>("paletteHistory");
+    }
+
+    return m_history;
+}
+
+void DataManager::addHistory(const std::vector<std::vector<std::string>>& palettes)
+{
+    if (palettes.empty()) return;
+
+    int64_t createdAt = getCurrentTimestamp();
+    std::vector<PaletteHistoryEntry> entries;
+    entries.reserve(palettes.size());
+
+    for (const auto& colors : palettes) {
+        entries.push_back(PaletteHistoryEntry{random::generateUUID(), colors, createdAt});
+    }
+
+    // newest first
+    auto& history = getHistory();
+    history.insert(history.begin(), entries.begin(), entries.end());
+    if (history.size() > MAX_HISTORY) {
+        history.resize(MAX_HISTORY);
+    }
+
+    saveHistory();
+}
+
+void DataManager::clearHistory()
+{
+    m_historyLoaded = true;
+    m_history.clear();
+    saveHistory();
+}
+
+void DataManager::saveHistory()
+{
+    Mod::get()->setSavedValue("paletteHistory", m_history);
 }
