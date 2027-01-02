@@ -76,7 +76,7 @@ void SettingsManager::setMaxColors(int numColors)
     resizeAdjacency(numColors);
     updateAdjacency();
 
-    if (isLoaded(getCurrentPalette().id)) {
+    if (DataManager::get().exists(getCurrentPalette().id)) {
         auto& palette = getCurrentPalette().colors;
         resizePalette(palette, numColors, true);
 

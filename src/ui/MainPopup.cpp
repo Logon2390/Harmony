@@ -443,7 +443,8 @@ void MainPopup::onGeneratePalette(CCObject *) {
 
 void MainPopup::onSavePalette(CCObject *sender) {
   SavedPalette &palette = manager.getCurrentPalette();
-  if (manager.isLoaded(palette.id)) {
+  // only a palette that exists in the saved list is an update
+  if (data.exists(palette.id)) {
     std::string newName = m_nameInput->getString();
     geode::createQuickPopup(
         "Update palette", "Do you want to update this palette?", 
@@ -795,10 +796,10 @@ void MainPopup::updateSaveButton() {
   }
   if (!m_isLoaded) return;
 
-  bool isLoaded = SettingsManager::get().isLoaded(manager.getCurrentPalette().id);
-  if (isLoaded != m_saveIsUpdate) {
-    m_saveIsUpdate = isLoaded;
-    SpriteBuilder::setCircleButtonColor(m_save, isLoaded, 0.8f);
+  bool isSaved = data.exists(manager.getCurrentPalette().id);
+  if (isSaved != m_saveIsUpdate) {
+    m_saveIsUpdate = isSaved;
+    SpriteBuilder::setCircleButtonColor(m_save, isSaved, 0.8f);
   }
 }
 
